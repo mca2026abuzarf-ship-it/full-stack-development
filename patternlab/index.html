@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatternLab – Vehicle Number & PIN Code Tester</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <h1>PatternLab</h1>
+    <p>Type a vehicle number the way a gate guard would. The page checks it with a regular expression and rewrites it in one standard format.</p>
+  </header>
+
+  <!-- Hero: live plate -->
+  <section class="hero" aria-labelledby="vh">
+    <h2 id="vh" class="sr">Vehicle number tester</h2>
+    <div id="plate" class="plate empty" aria-live="polite">
+      <div class="ind"><span class="chakra">☸</span><span>IND</span></div>
+      <div id="plateText" class="plate-text">MH 12 AB 1234</div>
+    </div>
+    <label class="field" for="vehicleInput">Vehicle number</label>
+    <input id="vehicleInput" placeholder="Try mh-12-ab-1234 or MH12AB1234" autocomplete="off" spellcheck="false">
+    <div id="vehicleOut" class="status" role="status"></div>
+    <div id="parts" class="parts" aria-label="Captured groups">
+      <div class="part"><span>State</span><b id="pState">–</b></div>
+      <div class="part"><span>RTO code</span><b id="pRto">–</b></div>
+      <div class="part"><span>Series</span><b id="pSeries">–</b></div>
+      <div class="part"><span>Number</span><b id="pNumber">–</b></div>
+    </div>
+    <code class="re" id="vehicleRe"></code>
+  </section>
+
+  <div class="split">
+    <!-- PIN tester -->
+    <section class="panel" aria-labelledby="ph">
+      <h2 id="ph">PIN code check</h2>
+      <input id="pinInput" aria-labelledby="ph" inputmode="numeric" placeholder="e.g. 400001" autocomplete="off">
+      <div id="pinOut" class="status" role="status"></div>
+      <code class="re" id="pinRe"></code>
+    </section>
+
+    <!-- Extractor -->
+    <section class="panel" aria-labelledby="eh">
+      <h2 id="eh">Find PIN codes in an address</h2>
+      <textarea id="addrText" rows="5" aria-label="Address text"></textarea>
+      <div id="extractOut" class="highlight" aria-live="polite"></div>
+      <code class="re" id="findRe"></code>
+    </section>
+  </div>
+
+  <!-- Test table -->
+  <section class="tests" aria-labelledby="th">
+    <div class="tests-head">
+      <h2 id="th">Test table</h2>
+      <div class="meter"><div id="meterBar"></div></div>
+      <span id="summary"></span>
+    </div>
+    <div class="scroll">
+      <table id="testTable">
+        <thead><tr><th>#</th><th>Type</th><th>Input</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Case Study No. 43 · JavaScript regular expressions: classes, quantifiers, anchors, groups, flags</footer>
+</div>
+<script src="patterns.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
